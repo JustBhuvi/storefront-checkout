@@ -8,15 +8,23 @@ It runs out of the box without any payment keys. When no Razorpay keys are set, 
 
 | Cart drawer | Cart |
 | --- | --- |
-| ![Cart drawer](docs/screenshots/2-drawer.png) | ![Cart](docs/screenshots/3-cart.png) |
+| <img src="docs/screenshots/2-drawer.png" width="400" alt="Cart drawer"> | <img src="docs/screenshots/3-cart.png" width="400" alt="Cart"> |
 
 | Checkout | Payment (test mode) |
 | --- | --- |
-| ![Checkout](docs/screenshots/4-checkout.png) | ![Payment](docs/screenshots/5-payment.png) |
+| <img src="docs/screenshots/4-checkout.png" width="400" alt="Checkout"> | <img src="docs/screenshots/5-payment.png" width="400" alt="Payment"> |
 
-| Order confirmed | On mobile |
-| --- | --- |
-| ![Order confirmed](docs/screenshots/6-confirmation.png) | <img src="docs/screenshots/mobile-products.png" width="260" alt="Product list on mobile"> <img src="docs/screenshots/mobile-checkout.png" width="260" alt="Checkout on mobile"> |
+![Order confirmed](docs/screenshots/6-confirmation.png)
+
+### On mobile
+
+| Home | Products | Cart |
+| --- | --- | --- |
+| <img src="docs/screenshots/mobile-1-home.png" width="250" alt="Home on mobile"> | <img src="docs/screenshots/mobile-2-products.png" width="250" alt="Products on mobile"> | <img src="docs/screenshots/mobile-3-cart.png" width="250" alt="Cart on mobile"> |
+
+| Checkout | Payment | Order confirmed |
+| --- | --- | --- |
+| <img src="docs/screenshots/mobile-4-checkout.png" width="250" alt="Checkout on mobile"> | <img src="docs/screenshots/mobile-5-payment.png" width="250" alt="Payment on mobile"> | <img src="docs/screenshots/mobile-6-confirmed.png" width="250" alt="Order confirmed on mobile"> |
 
 ## Features
 
