@@ -6,13 +6,17 @@ It runs out of the box without any payment keys. When no Razorpay keys are set, 
 
 ![Product list](docs/screenshots/1-products.png)
 
-| Cart | Checkout |
+| Cart drawer | Cart |
 | --- | --- |
-| ![Cart](docs/screenshots/2-cart.png) | ![Checkout](docs/screenshots/3-checkout.png) |
+| ![Cart drawer](docs/screenshots/2-drawer.png) | ![Cart](docs/screenshots/3-cart.png) |
 
-| Payment (test mode) | Order confirmed |
+| Checkout | Payment (test mode) |
 | --- | --- |
-| ![Payment](docs/screenshots/4-payment.png) | ![Order confirmed](docs/screenshots/5-confirmation.png) |
+| ![Checkout](docs/screenshots/4-checkout.png) | ![Payment](docs/screenshots/5-payment.png) |
+
+| Order confirmed | On mobile |
+| --- | --- |
+| ![Order confirmed](docs/screenshots/6-confirmation.png) | <img src="docs/screenshots/mobile-products.png" width="260" alt="Product list on mobile"> <img src="docs/screenshots/mobile-checkout.png" width="260" alt="Checkout on mobile"> |
 
 ## Features
 
@@ -24,6 +28,8 @@ It runs out of the box without any payment keys. When no Razorpay keys are set, 
 - Stock is reduced only after a payment is verified, with a concurrency check on stock updates
 - An order stays in "Payment pending" if the customer closes the payment popup, and can be paid later
 - Consistent error responses using Problem Details (RFC 9457)
+- Slide-in cart drawer, a three-step checkout and a responsive layout that works on phones
+- Keyboard friendly, with visible focus, labelled controls and reduced motion support
 
 ## Tech stack
 
@@ -123,3 +129,7 @@ The OpenAPI document is available at `/openapi/v1.json` while running in develop
 - Razorpay webhooks, so an order is still marked paid if the browser closes right after payment
 - Customer accounts and order history
 - Product images stored in blob storage instead of the web app
+
+## Credits
+
+The product images in `web/public/images` are original SVG illustrations made for this project, so they are free to reuse with the code.
