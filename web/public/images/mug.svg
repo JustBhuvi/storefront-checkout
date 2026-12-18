@@ -1,1 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#f3e6d8"/><ellipse cx="200" cy="232" rx="90" ry="12" fill="#e2cfba"/><path d="M262 130h18a30 30 0 0 1 0 60h-18" fill="none" stroke="#2f6d8c" stroke-width="16"/><rect x="128" y="100" width="140" height="130" rx="18" fill="#2f6d8c"/><rect x="128" y="100" width="140" height="22" rx="10" fill="#3d86aa"/><path d="M178 70c-8 10 8 16 0 26M206 66c-8 10 8 16 0 26" fill="none" stroke="#c9b49d" stroke-width="5" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="75%">
+      <stop offset="0" stop-color="#fbf1e6"/>
+      <stop offset="1" stop-color="#e9d6c2"/>
+    </radialGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9a98a" stop-opacity="0"/>
+      <stop offset="1" stop-color="#c9a98a" stop-opacity="0.55"/>
+    </linearGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="blur4" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.55 0"/>
+    </filter>
+    <filter id="fabric">
+      <feTurbulence type="fractalNoise" baseFrequency="0.6 0.05" numOctaves="2" result="n"/>
+      <feColorMatrix in="n" values="0 0 0 0 0.3  0 0 0 0 0.25  0 0 0 0 0.15  0 0 0 0.35 0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+    <linearGradient id="glaze" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#16384a"/><stop offset="0.18" stop-color="#2d6f8c"/><stop offset="0.38" stop-color="#4f97b3"/><stop offset="0.62" stop-color="#2b6a86"/><stop offset="1" stop-color="#112c3a"/></linearGradient><linearGradient id="clay" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b89e82"/><stop offset="0.35" stop-color="#ead8c2"/><stop offset="1" stop-color="#a68a6d"/></linearGradient><linearGradient id="handle" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2f7391"/><stop offset="1" stop-color="#173a4c"/></linearGradient><linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb7cc"/><stop offset="1" stop-color="#2b6a86"/></linearGradient><radialGradient id="coffee" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#7a4a2a"/><stop offset="0.7" stop-color="#3f2313"/><stop offset="1" stop-color="#26140a"/></radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect y="380" width="800" height="220" fill="url(#floor)"/>
+  <ellipse cx="400" cy="488" rx="190" ry="26" fill="#000" opacity="0.35" filter="url(#soft)"/>
+  
+  <g filter="url(#blur4)" opacity="0.55" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round">
+    <path d="M360 170c-18-26 14-40-4-70"/><path d="M400 160c-16-30 18-44 0-80"/><path d="M440 172c-14-24 12-36-2-62"/>
+  </g>
+  <path d="M498 262c58-6 86 26 82 66-4 44-40 70-86 66" fill="none" stroke="url(#handle)" stroke-width="30" stroke-linecap="round"/>
+  <path d="M290 210v214c0 26 44 44 110 44s110-18 110-44V210z" fill="url(#glaze)"/>
+  <path d="M292 430c4 22 46 38 108 38s104-16 108-38v-14c-6 18-48 32-108 32s-102-14-108-32z" fill="url(#clay)"/>
+  <rect x="318" y="226" width="16" height="190" rx="8" fill="#fff" opacity="0.28"/>
+  <rect x="342" y="232" width="6" height="170" rx="3" fill="#fff" opacity="0.18"/>
+  <ellipse cx="400" cy="210" rx="110" ry="26" fill="url(#rim)"/>
+  <ellipse cx="400" cy="214" rx="96" ry="20" fill="url(#coffee)"/>
+  <ellipse cx="370" cy="210" rx="34" ry="6" fill="#fff" opacity="0.18"/>
+  <rect width="800" height="600" filter="url(#grain)" opacity="0.07"/>
+</svg>

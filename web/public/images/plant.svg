@@ -1,1 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#f1ece4"/><g fill="#6aa57a"><ellipse cx="200" cy="120" rx="18" ry="44"/><ellipse cx="166" cy="140" rx="16" ry="38" transform="rotate(-35 166 140)"/><ellipse cx="234" cy="140" rx="16" ry="38" transform="rotate(35 234 140)"/></g><g fill="#4f8a60"><ellipse cx="150" cy="168" rx="12" ry="30" transform="rotate(-62 150 168)"/><ellipse cx="250" cy="168" rx="12" ry="30" transform="rotate(62 250 168)"/></g><path d="M140 175h120l-14 75h-92Z" fill="#c8693f"/><rect x="132" y="170" width="136" height="20" rx="4" fill="#b55c35"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="75%">
+      <stop offset="0" stop-color="#f2ece4"/>
+      <stop offset="1" stop-color="#dcccbb"/>
+    </radialGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b39a80" stop-opacity="0"/>
+      <stop offset="1" stop-color="#b39a80" stop-opacity="0.55"/>
+    </linearGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="blur4" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.55 0"/>
+    </filter>
+    <filter id="fabric">
+      <feTurbulence type="fractalNoise" baseFrequency="0.6 0.05" numOctaves="2" result="n"/>
+      <feColorMatrix in="n" values="0 0 0 0 0.3  0 0 0 0 0.25  0 0 0 0 0.15  0 0 0 0.35 0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+    <linearGradient id="pot" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8f3f22"/><stop offset="0.25" stop-color="#d0703f"/><stop offset="0.5" stop-color="#e58a57"/><stop offset="0.8" stop-color="#b5542d"/><stop offset="1" stop-color="#7a3219"/></linearGradient><linearGradient id="potRim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9c4626"/><stop offset="0.4" stop-color="#ec9562"/><stop offset="1" stop-color="#8a3a1e"/></linearGradient><radialGradient id="leafA" cx="50%" cy="20%" r="90%"><stop offset="0" stop-color="#d88aa0"/><stop offset="0.25" stop-color="#7fb08a"/><stop offset="1" stop-color="#3e6e4f"/></radialGradient><radialGradient id="leafB" cx="50%" cy="20%" r="90%"><stop offset="0" stop-color="#c9e2b8"/><stop offset="1" stop-color="#5a9468"/></radialGradient><radialGradient id="leafC" cx="50%" cy="30%" r="90%"><stop offset="0" stop-color="#e5f3d6"/><stop offset="1" stop-color="#86bb86"/></radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect y="380" width="800" height="220" fill="url(#floor)"/>
+  <ellipse cx="400" cy="512" rx="160" ry="22" fill="#000" opacity="0.35" filter="url(#soft)"/>
+  
+  <path d="M286 300h228l-26 190c-2 14-14 22-28 22H340c-14 0-26-8-28-22z" fill="url(#pot)"/>
+  <path d="M286 300h228l-26 190c-2 14-14 22-28 22H340c-14 0-26-8-28-22z" fill="#fff" filter="url(#fabric)" opacity="0.25"/>
+  <rect x="270" y="270" width="260" height="46" rx="8" fill="url(#potRim)"/>
+  <ellipse cx="400" cy="272" rx="122" ry="16" fill="#3b2a1e"/>
+  <g transform="translate(400 238) scale(1 0.62)"><ellipse cx="0" cy="-62" rx="34" ry="39.0" fill="url(#leafA)" transform="rotate(0.0)"/><ellipse cx="0" cy="-62" rx="34" ry="39.0" fill="url(#leafA)" transform="rotate(40.0)"/><ellipse cx="0" cy="-62" rx="34" ry="39.0" fill="url(#leafA)" transform="rotate(80.0)"/><ellipse cx="0" cy="-62" rx="34" ry="39.0" fill="url(#leafA)" transform="rotate(120.0)"/><ellipse cx="0" cy="-62" rx="34" ry="39.0" fill="url(#leafA)" transform="rotate(160.0)"/><ellipse cx="0" cy="-62" rx="34" ry="39.0" fill="url(#leafA)" transform="rotate(200.0)"/><ellipse cx="0" cy="-62" rx="34" ry="39.0" fill="url(#leafA)" transform="rotate(240.0)"/><ellipse cx="0" cy="-62" rx="34" ry="39.0" fill="url(#leafA)" transform="rotate(280.0)"/><ellipse cx="0" cy="-62" rx="34" ry="39.0" fill="url(#leafA)" transform="rotate(320.0)"/><ellipse cx="0" cy="-40" rx="30" ry="32.0" fill="url(#leafB)" transform="rotate(17.0)"/><ellipse cx="0" cy="-40" rx="30" ry="32.0" fill="url(#leafB)" transform="rotate(68.4)"/><ellipse cx="0" cy="-40" rx="30" ry="32.0" fill="url(#leafB)" transform="rotate(119.9)"/><ellipse cx="0" cy="-40" rx="30" ry="32.0" fill="url(#leafB)" transform="rotate(171.3)"/><ellipse cx="0" cy="-40" rx="30" ry="32.0" fill="url(#leafB)" transform="rotate(222.7)"/><ellipse cx="0" cy="-40" rx="30" ry="32.0" fill="url(#leafB)" transform="rotate(274.1)"/><ellipse cx="0" cy="-40" rx="30" ry="32.0" fill="url(#leafB)" transform="rotate(325.6)"/><ellipse cx="0" cy="-18" rx="24" ry="24.0" fill="url(#leafC)" transform="rotate(34.0)"/><ellipse cx="0" cy="-18" rx="24" ry="24.0" fill="url(#leafC)" transform="rotate(106.0)"/><ellipse cx="0" cy="-18" rx="24" ry="24.0" fill="url(#leafC)" transform="rotate(178.0)"/><ellipse cx="0" cy="-18" rx="24" ry="24.0" fill="url(#leafC)" transform="rotate(250.0)"/><ellipse cx="0" cy="-18" rx="24" ry="24.0" fill="url(#leafC)" transform="rotate(322.0)"/><circle r="12" fill="#a7d39a"/></g>
+  <rect width="800" height="600" filter="url(#grain)" opacity="0.07"/>
+</svg>
