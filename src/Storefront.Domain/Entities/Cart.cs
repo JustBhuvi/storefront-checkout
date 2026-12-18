@@ -11,13 +11,13 @@ public class Cart
     public Cart()
     {
         Id = Guid.NewGuid();
-        CreatedAt = DateTime.UtcNow;
+        CreatedAt = DateTimeOffset.UtcNow;
         UpdatedAt = CreatedAt;
     }
 
     public Guid Id { get; private set; }
-    public DateTime CreatedAt { get; private set; }
-    public DateTime UpdatedAt { get; private set; }
+    public DateTimeOffset CreatedAt { get; private set; }
+    public DateTimeOffset UpdatedAt { get; private set; }
     public IReadOnlyCollection<CartItem> Items => _items.AsReadOnly();
 
     public decimal Total => _items.Sum(item => item.LineTotal);
@@ -41,10 +41,7 @@ public class Cart
         }
         else
         {
-            if (!product.IsInStock(quantity))
-            {
-                throw new DomainException($"Only {product.StockQuantity} of '{product.Name}' left in stock.");
-            }
+            product.EnsureAvailable(quantity);
 
             if (existing is null)
             {
@@ -56,12 +53,12 @@ public class Cart
             }
         }
 
-        UpdatedAt = DateTime.UtcNow;
+        UpdatedAt = DateTimeOffset.UtcNow;
     }
 
     public void RemoveItem(int productId)
     {
         _items.RemoveAll(item => item.ProductId == productId);
-        UpdatedAt = DateTime.UtcNow;
+        UpdatedAt = DateTimeOffset.UtcNow;
     }
 }

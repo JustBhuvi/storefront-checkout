@@ -19,7 +19,7 @@ public class Order
         ShippingAddress = shippingAddress;
         Status = OrderStatus.AwaitingPayment;
         Currency = DefaultCurrency;
-        CreatedAt = DateTime.UtcNow;
+        CreatedAt = DateTimeOffset.UtcNow;
     }
 
     public Guid Id { get; private set; }
@@ -30,8 +30,8 @@ public class Order
     public string Currency { get; private set; } = DefaultCurrency;
     public string? PaymentOrderId { get; private set; }
     public string? PaymentId { get; private set; }
-    public DateTime CreatedAt { get; private set; }
-    public DateTime? PaidAt { get; private set; }
+    public DateTimeOffset CreatedAt { get; private set; }
+    public DateTimeOffset? PaidAt { get; private set; }
     public IReadOnlyCollection<OrderItem> Items => _items.AsReadOnly();
 
     public static Order FromCart(Cart cart, Customer customer, ShippingAddress shippingAddress)
@@ -45,10 +45,7 @@ public class Order
 
         foreach (var cartItem in cart.Items)
         {
-            if (!cartItem.Product.IsInStock(cartItem.Quantity))
-            {
-                throw new DomainException($"Only {cartItem.Product.StockQuantity} of '{cartItem.Product.Name}' left in stock.");
-            }
+            cartItem.Product.EnsureAvailable(cartItem.Quantity);
 
             order._items.Add(new OrderItem(
                 cartItem.ProductId,
@@ -78,7 +75,7 @@ public class Order
 
         PaymentId = paymentId;
         Status = OrderStatus.Paid;
-        PaidAt = DateTime.UtcNow;
+        PaidAt = DateTimeOffset.UtcNow;
     }
 
     private void EnsureAwaitingPayment()

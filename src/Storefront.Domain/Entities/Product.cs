@@ -30,15 +30,22 @@ public class Product
     public string ImageUrl { get; private set; } = string.Empty;
     public int StockQuantity { get; private set; }
 
-    public bool IsInStock(int quantity) => quantity <= StockQuantity;
-
-    public void RemoveStock(int quantity)
+    public void EnsureAvailable(int quantity)
     {
-        if (!IsInStock(quantity))
+        if (StockQuantity == 0)
+        {
+            throw new DomainException($"'{Name}' is out of stock.");
+        }
+
+        if (quantity > StockQuantity)
         {
             throw new DomainException($"Only {StockQuantity} of '{Name}' left in stock.");
         }
+    }
 
+    public void RemoveStock(int quantity)
+    {
+        EnsureAvailable(quantity);
         StockQuantity -= quantity;
     }
 }

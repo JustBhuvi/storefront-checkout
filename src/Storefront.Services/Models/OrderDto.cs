@@ -9,7 +9,7 @@ public record OrderDto(
     IReadOnlyList<OrderItemDto> Items,
     decimal Total,
     string Currency,
-    DateTime CreatedAt,
-    DateTime? PaidAt);
+    DateTimeOffset CreatedAt,
+    DateTimeOffset? PaidAt);
 
 public record OrderItemDto(int ProductId, string Name, decimal UnitPrice, int Quantity, decimal LineTotal);
