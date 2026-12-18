@@ -9,6 +9,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [savedCartId] = useState(() => localStorage.getItem(CART_ID_KEY))
   const [cart, setCart] = useState<Cart | null>(null)
   const [isLoading, setIsLoading] = useState(savedCartId !== null)
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false)
 
   useEffect(() => {
     if (!savedCartId) {
@@ -54,9 +55,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setCart(null)
   }, [])
 
+  const openDrawer = useCallback(() => setIsDrawerOpen(true), [])
+  const closeDrawer = useCallback(() => setIsDrawerOpen(false), [])
+
   const value = useMemo(
-    () => ({ cart, isLoading, setQuantity, removeItem, clear }),
-    [cart, isLoading, setQuantity, removeItem, clear],
+    () => ({ cart, isLoading, setQuantity, removeItem, clear, isDrawerOpen, openDrawer, closeDrawer }),
+    [cart, isLoading, setQuantity, removeItem, clear, isDrawerOpen, openDrawer, closeDrawer],
   )
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
