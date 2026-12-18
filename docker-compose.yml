@@ -1,0 +1,14 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: storefront-sql
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Storefront#Dev2026"
+    ports:
+      - "1433:1433"
+    volumes:
+      - storefront-data:/var/opt/mssql
+
+volumes:
+  storefront-data:
