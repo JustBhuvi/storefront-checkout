@@ -7,7 +7,6 @@ using Storefront.Domain.Payments;
 
 namespace Storefront.Infrastructure.Payments;
 
-// Docs: https://razorpay.com/docs/payments/server-integration/
 internal class RazorpayGateway(HttpClient httpClient, IOptions<PaymentOptions> options) : IPaymentGateway
 {
     public const string GatewayName = "razorpay";
