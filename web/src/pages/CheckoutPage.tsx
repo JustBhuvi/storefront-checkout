@@ -3,7 +3,9 @@ import { Navigate } from 'react-router-dom'
 import { ApiError, api, errorMessage } from '../api/client'
 import type { CheckoutDetails } from '../api/types'
 import { useCart } from '../cart/useCart'
+import CheckoutSteps from '../components/CheckoutSteps'
 import OrderSummary from '../components/OrderSummary'
+import { LockIcon } from '../components/icons'
 
 const emptyForm: CheckoutDetails = {
   name: '',
@@ -73,19 +75,35 @@ export default function CheckoutPage() {
   const field = (name: keyof CheckoutDetails, label: string, props: Record<string, string> = {}) => (
     <label className="field">
       <span>{label}</span>
-      <input name={name} value={form[name]} onChange={handleChange} required {...props} />
-      {fieldErrors[name] && <span className="field-error">{fieldErrors[name]}</span>}
+      <input
+        name={name}
+        value={form[name]}
+        onChange={handleChange}
+        required
+        aria-invalid={fieldErrors[name] ? true : undefined}
+        aria-describedby={fieldErrors[name] ? `${name}-error` : undefined}
+        {...props}
+      />
+      {fieldErrors[name] && (
+        <span id={`${name}-error`} className="field-error">
+          {fieldErrors[name]}
+        </span>
+      )}
     </label>
   )
 
   return (
     <>
+      <CheckoutSteps current={1} />
       <h1>Checkout</h1>
-      {error && <p className="alert alert--error">{error}</p>}
+      {error && <p className="alert alert--error" role="alert">{error}</p>}
       <div className="two-column">
-        <form className="checkout-form" onSubmit={handleSubmit} noValidate>
+        <form className="card checkout-form" onSubmit={handleSubmit} noValidate>
           <fieldset>
-            <legend>Contact</legend>
+            <legend>
+              <span className="legend-number">1</span>
+              Contact details
+            </legend>
             {field('name', 'Full name', { autoComplete: 'name' })}
             <div className="field-row">
               {field('email', 'Email', { type: 'email', autoComplete: 'email' })}
@@ -93,7 +111,10 @@ export default function CheckoutPage() {
             </div>
           </fieldset>
           <fieldset>
-            <legend>Delivery address</legend>
+            <legend>
+              <span className="legend-number">2</span>
+              Delivery address
+            </legend>
             {field('addressLine', 'Address', { autoComplete: 'street-address' })}
             <div className="field-row field-row--three">
               {field('city', 'City', { autoComplete: 'address-level2' })}
@@ -101,9 +122,11 @@ export default function CheckoutPage() {
               {field('postalCode', 'PIN code', { inputMode: 'numeric', autoComplete: 'postal-code', maxLength: '6' })}
             </div>
           </fieldset>
-          <button className="button button--block" disabled={isSubmitting}>
+          <button className="button button--block button--large" disabled={isSubmitting}>
+            <LockIcon width={18} height={18} />
             {isSubmitting ? 'Placing order…' : 'Place order and pay'}
           </button>
+          <p className="secure-note">Payments are processed by Razorpay. We never see your card details.</p>
         </form>
         <OrderSummary items={cart.items} total={cart.total} />
       </div>
